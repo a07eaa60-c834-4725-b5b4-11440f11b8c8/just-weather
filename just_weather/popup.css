@@ -1,0 +1,354 @@
+:root {
+  --bg-color: #121212;
+  --card-bg: #1e1e1e;
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --accent-color: #bb86fc;
+  --border-color: #333333;
+  --hover-bg: #2c2c2c;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  width: 700px;
+  height: 450px;
+  /* Fixed height as requested */
+  overflow: hidden;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 35% 65%;
+  /* 35% Left, 65% Right */
+  height: 100%;
+}
+
+/* Left Column */
+.left-column {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  background-color: #181818;
+  /* Slightly darker background for contrast */
+  /* border-right: 1px solid var(--border-color); Removed as per request for visual separation via bg color */
+  overflow-y: hidden;
+  /* No scrolling allowed */
+}
+
+/* Hide scrollbar for Chrome/Safari/Opera */
+.left-column::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.left-column {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.current-weather {
+  /* background-color: var(--card-bg); Removed card background */
+  padding: 0 0 15px 0;
+  /* Added bottom padding */
+  margin-bottom: 15px;
+  /* Increased margin */
+  text-align: center;
+  /* Center align */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Center align flex items */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  /* Visual divider */
+}
+
+
+/* New Compact Hero Layout */
+.location-row {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 4px;
+}
+
+.hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Center items */
+  gap: 15px;
+  margin-bottom: 8px;
+}
+
+.current-icon {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  /* Removed margin-bottom as we are in flex row now */
+}
+
+.temp-main {
+  font-size: 3.2rem;
+  font-weight: bold;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.details-row {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Center items */
+  gap: 8px;
+}
+
+.details-row .desc {
+  text-transform: capitalize;
+}
+
+.details-row .separator {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Cleanup old styles if they exist */
+.current-weather .feels-like {
+  display: none;
+}
+
+.forecast-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  /* Reduced gap */
+  flex-grow: 1;
+  /* Fill remaining space */
+  justify-content: space-between;
+  /* Distribute evenly */
+}
+
+.forecast-row {
+  display: flex;
+  align-items: center;
+  padding: 4px 0;
+  /* Reduced padding significantly */
+  border-radius: 0;
+  /* Removed border radius */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  /* Subtle divider */
+}
+
+.forecast-row:last-child {
+  border-bottom: none;
+}
+
+.forecast-row .day {
+  width: 90px;
+  /* Width for full names like Wednesday */
+  font-weight: normal;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.forecast-row .icon {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.forecast-row .icon img {
+  width: 24px;
+  /* Reduced icon size */
+  height: 24px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.forecast-row .temps {
+  width: 90px;
+  /* Match day width to help center the icon */
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.forecast-row .high {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.forecast-row .low {
+  color: var(--text-secondary);
+  margin-left: 8px;
+  font-size: 0.9rem;
+}
+
+/* Right Column */
+.right-column {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  /* No padding for full bleed */
+  position: relative;
+}
+
+.map-container {
+  flex-grow: 1;
+  background-color: var(--card-bg);
+  /* Kept background just in case map loads slow */
+  border-radius: 0;
+  /* Reset border radius */
+  /* Only round top-right and bottom-right if desired, matching window logic if window has radius. 
+     Assuming window is square or OS handles it, but let's be safe. */
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  background-color: #242424;
+}
+
+.map-overlay {
+  position: absolute;
+  top: 10px;
+  /* Moved to top-left to be out of the way of potentially other things, or keep bottom-left. Let's keep bottom-left but careful of attribution */
+  left: 10px;
+  background-color: rgba(0, 0, 0, 0.5);
+  /* More transparent */
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  z-index: 1000;
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 5px;
+  z-index: 1001;
+  /* Above map */
+  margin-top: 0;
+}
+
+.icon-btn {
+  background: rgba(0, 0, 0, 0.6);
+  /* Semi-transparent background */
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 4px;
+  /* Square-ish with slight radius */
+  transition: background-color 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn:hover {
+  background-color: rgba(0, 0, 0, 0.9);
+  color: #fff;
+}
+
+/* Old .icon-btn styles removed */
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  padding: 25px;
+  border-radius: 8px;
+  width: 300px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.modal-content label {
+  display: block;
+  margin-bottom: 15px;
+}
+
+.modal-content input,
+.modal-content select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 4px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.modal-actions button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#save-settings {
+  background-color: var(--accent-color);
+  color: #000;
+}
+
+#save-settings:hover {
+  opacity: 0.9;
+}
+
+.secondary {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color) !important;
+}
+
+.secondary:hover {
+  background-color: var(--hover-bg);
+}
+
+.loading {
+  color: var(--text-secondary);
+  font-style: italic;
+}

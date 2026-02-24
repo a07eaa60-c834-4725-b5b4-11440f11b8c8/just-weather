@@ -1,0 +1,29 @@
+{
+    "manifest_version": 3,
+    "name": "Just Weather",
+    "version": "1.0",
+    "description": "Simple, lightweight, dark-mode weather extension.",
+    "permissions": [
+        "storage",
+        "alarms"
+    ],
+    "host_permissions": [
+        "https://geocoding-api.open-meteo.com/*",
+        "https://api.open-meteo.com/*",
+        "https://server.arcgisonline.com/*",
+        "https://mesonet.agron.iastate.edu/*",
+        "https://*.rainviewer.com/*"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Just Weather"
+    },
+    "icons": {
+        "16": "assets/icon.png",
+        "48": "assets/icon.png",
+        "128": "assets/icon.png"
+    },
+    "background": {
+        "service_worker": "js/background.js"
+    }
+}
